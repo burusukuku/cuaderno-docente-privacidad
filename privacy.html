@@ -3,9 +3,9 @@ h1{font-size:28px;margin-bottom:4px}h2{font-size:19px;margin-top:30px}small,.fec
 td,th{border:1px solid #ddd;padding:8px 10px;text-align:left;vertical-align:top;font-size:14.5px}th{background:#f4f3f1}a{color:#8a5a00}</style></head><body>
 <p><small><a href="privacidad.html">Versión en español</a></small></p>
 <h1>Privacy Policy · Cuaderno Docente</h1>
-<p class="fecha">Last updated: 11 November 2026 · Controller: José Manuel Ruiz González · Contact: <a href="mailto:cuadernodocente.ext@gmail.com">cuadernodocente.ext@gmail.com</a></p>
+<p class="fecha">Last updated: 5 December 2026 · Controller: José Manuel Ruiz González · Contact: <a href="mailto:cuadernodocente.ext@gmail.com">cuadernodocente.ext@gmail.com</a></p>
 
-<p>Cuaderno Docente is a Chrome extension for teachers who use Blackboard Learn. This policy explains what data it handles, where it is stored and what it does not do. In short: <strong>data is read from your own Blackboard session and stored only in your browser; it is not sent to any server of the developer or of third parties.</strong></p>
+<p>Cuaderno Docente is a Chrome extension for teachers who use Blackboard Learn. This policy explains what data it handles, where it is stored and what it does not do. In short: <strong>student data (names, grades, submissions, contacts) is read from your own Blackboard session and stored only in your browser; it is never sent to the developer’s server or to third parties.</strong> The only thing sent to the licence server is your teacher account data, described in section 2.</p>
 
 <h2>1. Data handled</h2>
 <table>
@@ -19,41 +19,55 @@ td,th{border:1px solid #ddd;padding:8px 10px;text-align:left;vertical-align:top;
 </table>
 <p>The extension <strong>does not read or store passwords</strong>, does not access private messages and does not collect browsing data outside the Blackboard pages where it is active.</p>
 
-<h2>2. Where it is stored</h2>
+<h2>2. Data sent to the licence server</h2>
+<p>To manage the basic/premium plan, the extension communicates with a server run by the author (<code>api.alborcroft.es</code>, hosted on the author’s own infrastructure behind Cloudflare). Controller: José Manuel Ruiz González. Only the following is sent:</p>
+<table>
+<tr><th>Data</th><th>Purpose</th></tr>
+<tr><td>Your name and email and, optionally, your school</td><td>Register your account, send you the verification link and manage your plan.</td></tr>
+<tr><td>A random installation ID and a secret known only to your browser (the server stores only its hash)</td><td>Identify your browser and limit the number of devices per account.</td></tr>
+<tr><td>Extension version and fingerprints (SHA-256 hashes) of the extension files. File contents are not sent.</td><td>Detect altered or unofficial copies.</td></tr>
+<tr><td>Anonymous counters of the extension’s own error or warning codes (e.g. “licence: offline ×3”). They contain no names, grades or Blackboard content; numbers, emails and addresses are stripped from the text before sending.</td><td>Detect and fix bugs.</td></tr>
+<tr><td>Server technical log: request date and IP address</td><td>Security (rate limiting and abuse detection). Kept for at most 90 days.</td></tr>
+<tr><td>Account activity log (sign-ups, verifications, plan changes)</td><td>Account management and security. Kept for at most 1 year.</td></tr>
+</table>
+<p><strong>Purposes:</strong> provide the service and premium features, prevent fraudulent or shared use of accounts, ensure software security and integrity, and fix errors. <strong>Legal basis:</strong> performance of the requested service and legitimate interest in software security. Registration data is kept while you keep your account. You can sign out from the extension (this releases your browser). The verification email is sent through Resend, which acts as data processor. No data is sold or shared with third parties.</p>
+
+<h2>3. Where it is stored</h2>
 <ul>
 <li><strong>Course, student, grade and contact data:</strong> in the browser’s local storage (<code>chrome.storage.local</code>) on your computer. It never leaves it.</li>
 <li><strong>Settings</strong> (which contain no student data): in <code>chrome.storage.sync</code>. If Chrome sync is on, Google may sync them across your devices under its own policy.</li>
 <li>Requests to Blackboard are made from your browser to the same Blackboard domain with your signed-in session. No one else receives them.</li>
 </ul>
 
-<h2>3. What it does not do</h2>
+<h2>4. What it does not do</h2>
 <ul>
-<li>It does not sell, share or transfer data to third parties.</li>
+<li>It does not sell, share or transfer data to third parties, and never sends student data to any server.</li>
 <li>It uses no ads, analytics, trackers or profiling.</li>
 <li>It does not use data for purposes other than those described (teacher grade management and student follow-up).</li>
 <li>It does not execute remote code.</li>
 </ul>
 <p>The use of information complies with the Chrome Web Store <em>User Data Policy</em>, including the Limited Use requirements.</p>
 
-<h2>4. Third-party services</h2>
+<h2>5. Third-party services</h2>
 <p>The settings page shows an optional PayPal donation button. To draw it, the browser downloads an image from <code>paypalobjects.com</code> (PayPal can see the IP address, as with any web image), and if you click “Donate” PayPal opens in a new tab under its own privacy policy. The extension shares no student data with PayPal.</p>
 
-<h2>5. Notifications and clipboard</h2>
+<h2>6. Notifications and clipboard</h2>
 <p>“Student turned red” notifications are local and can be disabled in settings. The clipboard is written only when you click the copy-grades or message buttons.</p>
 
-<h2>6. Permissions</h2>
+<h2>7. Permissions</h2>
 <ul>
+<li><strong>Licence server:</strong> <code>api.alborcroft.es</code>, for what is described in section 2.</li>
 <li><strong>Websites:</strong> by default <code>campus.ilerna.com</code> and <code>blackboard.com</code>. If your school uses another address, you add it in settings and Chrome asks permission for that site only; you can remove it at any time.</li>
 <li><strong>storage, clipboardWrite, sidePanel, alarms, notifications, scripting:</strong> store data and settings, copy to the clipboard, show the side panel, refresh periodically, alert about at-risk students and register the extension on another Blackboard address that you add.</li>
 </ul>
 
-<h2>7. Your rights and how to delete data</h2>
-<p>The data is in your browser and under your control. You can delete it by uninstalling the extension or clearing the extension’s site data in Chrome. Student data belongs to your school: as a teacher you decide how it is handled and must follow data-protection law and your school’s policies (for example, the GDPR). The extension is not directed at children or students: it is a tool for teachers.</p>
+<h2>8. Your rights and how to delete data</h2>
+<p>Student data is in your browser and under your control. You can delete it by uninstalling the extension or clearing the extension’s site data in Chrome. Student data belongs to your school: as a teacher you decide how it is handled and must follow data-protection law and your school’s policies (for example, the GDPR). To exercise your rights of access, rectification or erasure over your account data (name, email, school), write to the contact address. The extension is not directed at children or students: it is a tool for teachers.</p>
 
-<h2>8. Changes</h2>
+<h2>9. Changes</h2>
 <p>If this policy changes, it will be published here with a new date and, for relevant changes, announced on the extension’s store page.</p>
 
-<h2>9. Contact</h2>
+<h2>10. Contact</h2>
 <p><a href="mailto:cuadernodocente.ext@gmail.com">cuadernodocente.ext@gmail.com</a></p>
 <p><small>Cuaderno Docente is an independent tool, not affiliated with or endorsed by Anthology Inc. or Blackboard. Blackboard is a trademark of Anthology Inc.</small></p>
 </body></html>
